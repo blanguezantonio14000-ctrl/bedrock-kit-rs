@@ -22,6 +22,12 @@
 
 > 图为 1536×1024 架构图，各模块标有实现版本（v1/v2/v3）；源文件 `docs/images/architecture.html`，可用 Edge/Chromium headless 重新导出。
 
+功能迭代图（v1 → v2 → v3 能力演进，独立成图）：
+
+![BedrockKit-rs 功能迭代图](docs/images/evolution.png)
+
+> 三版源码：`docs/images/evolution.html` 与 `docs/images/architecture.html`，均可用 Edge/Chromium headless 重新导出。
+
 分层职责：
 
 | 层 | 内容 |
