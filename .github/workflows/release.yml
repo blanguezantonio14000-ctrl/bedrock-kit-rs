@@ -1,0 +1,29 @@
+name: 语义化发布
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  sbom-and-release:
+    name: 生成 SBOM 并发布
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 生成 SBOM（CycloneDX）
+        run: |
+          cargo install cargo-cyclonedx --locked
+          cargo cyclonedx --format json --all-features
+      - name: 构建全 feature 产物
+        run: cargo build --release --features full
+      - name: 创建 Release 并上传 SBOM
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            bom.json
+            target/release/libbedrock_kit_rs.rlib
+          generate_release_notes: true

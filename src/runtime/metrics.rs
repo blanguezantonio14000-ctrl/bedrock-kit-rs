@@ -51,7 +51,7 @@ impl Registry {
     /// 取（或创建）指定名字的计数器。
     pub fn counter(&self, name: &str) -> CounterRef<'_> {
         let mut map = self.counters.lock().unwrap();
-        map.entry(name.to_string()).or_insert_with(Counter::new);
+        map.entry(name.to_string()).or_default();
         CounterRef {
             counters: &self.counters,
             name: name.to_string(),

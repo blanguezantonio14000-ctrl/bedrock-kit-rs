@@ -1,0 +1,21 @@
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+categories:
+  - title: '新功能'
+    labels: [feature, enhancement]
+  - title: '修复'
+    labels: [fix, bug]
+  - name: '工程化'
+    labels: [chore, ci, docs]
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+version-resolver:
+  major:
+    labels: ['major']
+  minor:
+    labels: ['minor', 'feature', 'enhancement']
+  patch:
+    labels: ['patch', 'fix', 'chore']
+  default: patch
+template: |
+  ## 变更
+  $CHANGES

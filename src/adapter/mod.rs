@@ -7,3 +7,9 @@
 pub mod postgres;
 #[cfg(feature = "adapter-redis")]
 pub mod redis_store;
+#[cfg(feature = "adapter-kafka")]
+pub mod kafka;
+#[cfg(feature = "adapter-es")]
+pub mod elasticsearch;
+#[cfg(feature = "adapter-minio")]
+pub mod minio;

@@ -51,15 +51,32 @@ pub mod security;
 /// 流量接入层（HTTP/HTTPS / WebSocket）。
 #[cfg(feature = "transport")]
 pub mod transport;
-/// 适配层（Postgres / Redis）。
-#[cfg(any(feature = "adapter-postgres", feature = "adapter-redis"))]
+/// 适配层（Postgres / Redis / Kafka / ES / MinIO）。
+#[cfg(any(
+    feature = "adapter-postgres",
+    feature = "adapter-redis",
+    feature = "adapter-kafka",
+    feature = "adapter-es",
+    feature = "adapter-minio"
+))]
 pub mod adapter;
-/// 分布式协调层（分布式锁 / 租约 / 任务分发）。
+/// 分布式协调层（分布式锁 / 租约 / 任务分发 / Redlock）。
 #[cfg(feature = "coordination")]
 pub mod coordination;
 /// 可观测导出层（Prometheus / 链路追踪）。
 #[cfg(feature = "observability")]
 pub mod observability;
+
+// ---- 第三版新增 ----
+/// gRPC 接入层（tonic + prost）。
+#[cfg(feature = "grpc")]
+pub mod grpc;
+/// 生产级部署层（TLS / 优雅关闭 / K8s 探针 / 配置中心）。
+#[cfg(feature = "production")]
+pub mod production;
+/// OTel 层（trace 传播 / OTLP 导出）。
+#[cfg(feature = "otel")]
+pub mod otel;
 
 /// crate 版本标识，便于嵌入方在启动时记录。
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package bedrock.v1;
+
+// 通用 gRPC 网关：把核心组件能力以 RPC 形式暴露，供多语言业务系统调用。
+
+service BedrockGateway {
+  // 文本脱敏
+  rpc Redact(RedactRequest) returns (RedactResponse);
+  // 服务间签名计算
+  rpc Sign(SignRequest) returns (SignResponse);
+  // 文本相似度
+  rpc Similarity(SimilarityRequest) returns (SimilarityResponse);
+  // 健康检查
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message RedactRequest {
+  string text = 1;
+}
+
+message RedactResponse {
+  string redacted = 1;
+  bool contains_sensitive = 2;
+}
+
+message SignRequest {
+  string secret = 1;
+  string method = 2;
+  string path = 3;
+  string ts = 4;
+  string nonce = 5;
+}
+
+message SignResponse {
+  string signature = 1;
+}
+
+message SimilarityRequest {
+  string a = 1;
+  string b = 2;
+}
+
+message SimilarityResponse {
+  double score = 1;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string version = 2;
+}

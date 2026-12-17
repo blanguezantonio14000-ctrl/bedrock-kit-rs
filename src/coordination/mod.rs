@@ -5,5 +5,7 @@
 
 pub mod lock;
 pub mod dispatch;
+pub mod redlock;
 
 pub use lock::{DistributedLock, LockGuard};
+pub use redlock::{Redlock, RedlockGuard};

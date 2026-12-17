@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: 测试（核心 + 全 feature）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: 核心测试（零依赖）
+        run: cargo test
+      - name: 全量测试
+        run: cargo test --features full
+      - name: 格式检查
+        run: cargo fmt --all -- --check
+      - name: Clippy（全 feature，禁止警告）
+        run: cargo clippy --features full -- -D warnings
+
+  feature-matrix:
+    name: feature 独立编译（${{ matrix.feature }}）
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [mask, sign, similarity, proctor, queue, runtime, security, observability, grpc, production, adapter-kafka, adapter-es, adapter-minio, otel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: 编译 ${{ matrix.feature }}
+        run: cargo check --no-default-features --features ${{ matrix.feature }}
+
+  audit:
+    name: 依赖安全审计
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 安装 cargo-deny
+        run: cargo install cargo-deny --locked
+      - name: 审计依赖
+        run: cargo deny check
