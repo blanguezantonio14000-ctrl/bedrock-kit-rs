@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="grid"></div><div class="glow ga"></div><div class="glow gb"></div><div class="glow gc"></div>
+<div class="wrap">
+  <div class="badge">v3.0.0 · 企业商用版</div>
+  <header>
+    <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="#4fd2ff" stroke-width="2.2"/><path d="M24 3v14m0 14v14M6 13l18 10 18-10" fill="none" stroke="#4fd2ff" stroke-width="2"/></svg>
+    <h1>BedrockKit-rs <em>第三版</em> · 使用场景</h1>
+    <div class="sub">gRPC 互通 <b>·</b> 生产级部署 <b>·</b> 生态适配 <b>·</b> 高可用协同</div>
+  </header>
+
+  <div class="scenes">
+    <div class="scene v3">
+      <div class="num">01</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 11h8M8 14h5M12 3v4M12 17v4"/></svg>多语言系统 · gRPC 互通</h2>
+      <div class="lead">Go/Python/Java 业务系统统一调用 Rust 内核</div>
+      <ul>
+        <li>BedrockGateway 暴露脱敏/签名/相似度/健康检查 RPC</li>
+        <li>proto 定义接口，protoc 由 vendored 提供免安装</li>
+        <li>一份内核服务多语言共享，消除行为漂移</li>
+      </ul>
+      <div class="chips"><span class="chip v3">grpc</span><span class="chip v3">tonic</span><span class="chip v3">prost</span></div>
+    </div>
+
+    <div class="scene v3">
+      <div class="num">02</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg>生产环境 · K8s 部署</h2>
+      <div class="lead">容器化规模化运行的工程保障</div>
+      <ul>
+        <li>TLS 证书注入（rustls）加密南北向流量</li>
+        <li>优雅关闭排空，滚动发布不丢请求</li>
+        <li>存活/就绪探针 + 分层配置中心热加载</li>
+      </ul>
+      <div class="chips"><span class="chip v3">production</span><span class="chip v3">tls</span><span class="chip v3">k8s</span></div>
+    </div>
+
+    <div class="scene v3">
+      <div class="num">03</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11 16 7M8 13l8 4"/></svg>数据管道 · 事件与存储</h2>
+      <div class="lead">事件驱动架构下的消息、检索与对象存储</div>
+      <ul>
+        <li>Kafka 事件分发：主题路由 + 事件信封</li>
+        <li>Elasticsearch REST 索引与全文检索</li>
+        <li>MinIO 预签名直传，凭证不暴露前端</li>
+      </ul>
+      <div class="chips"><span class="chip v3">kafka</span><span class="chip v3">es</span><span class="chip v3">minio</span></div>
+    </div>
+
+    <div class="scene v3">
+      <div class="num">04</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>高可用 · 协同与可观测</h2>
+      <div class="lead">多实例协同与全链路诊断能力</div>
+      <ul>
+        <li>Redlock 多节点多数派锁，master 故障不失效</li>
+        <li>OTLP/HTTP 导出 + trace 传播中间件</li>
+        <li>CI 多 feature 矩阵 / 依赖审计 / SBOM 工程化</li>
+      </ul>
+      <div class="chips"><span class="chip v3">redlock</span><span class="chip v3">otel</span><span class="chip v3">ci</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 11h8"/></svg>企业级可用</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>高可用协同</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg>生态适配</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg>全链路可观测</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>工程化交付</div>
+  </div>
+</div>
+</body>
+</html>
