@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="grid"></div><div class="glow ga"></div><div class="glow gb"></div><div class="glow gc"></div>
+<div class="wrap">
+  <div class="badge">v1.0.0 · 内核保真版</div>
+  <header>
+    <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="#4fd2ff" stroke-width="2.2"/><path d="M24 3v14m0 14v14M6 13l18 10 18-10" fill="none" stroke="#4fd2ff" stroke-width="2"/></svg>
+    <h1>BedrockKit-rs <em>第一版</em> · 使用场景</h1>
+    <div class="sub">零依赖内核 <b>·</b> 保真移植 <b>·</b> 可嵌入任意业务</div>
+  </header>
+
+  <div class="scenes">
+    <div class="scene">
+      <div class="num">01</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>招聘系统 · 简历处理</h2>
+      <div class="lead">简历入库与大模型请求前的敏感信息治理</div>
+      <ul>
+        <li>手机号 / 邮箱 / 身份证 / 银行卡自动脱敏</li>
+        <li>姓名单独掩码，保留技能学历等业务关键词</li>
+        <li>答案相似度双通道查重，疑似交人工复核</li>
+      </ul>
+      <div class="chips"><span class="chip">mask</span><span class="chip">similarity</span></div>
+    </div>
+
+    <div class="scene">
+      <div class="num">02</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>考试系统 · 防作弊留证</h2>
+      <div class="lead">在线考试的异常行为检测与证据整理</div>
+      <ul>
+        <li>异常缩放、失焦、切屏、退出全屏检测</li>
+        <li>设备指纹与事件去重，严重度自动聚合</li>
+        <li>达到切屏阈值给出自动处置建议</li>
+      </ul>
+      <div class="chips"><span class="chip">proctor</span></div>
+    </div>
+
+    <div class="scene">
+      <div class="num">03</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>服务间 · 安全调用</h2>
+      <div class="lead">微服务之间的请求签名与防篡改</div>
+      <ul>
+        <li>HMAC-SHA256 + 时间戳 + nonce 请求签名</li>
+        <li>常量时间比较，避免时序侧信道</li>
+        <li>密钥由环境变量注入，不落盘不写日志</li>
+      </ul>
+      <div class="chips"><span class="chip">sign</span></div>
+    </div>
+
+    <div class="scene">
+      <div class="num">04</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>通用后端 · 异步任务</h2>
+      <div class="lead">可靠的任务队列与轻量运行时地基</div>
+      <ul>
+        <li>biz_key 幂等入队、租约 CAS 抢占、失败退避</li>
+        <li>令牌桶限流 / 有界并发 / 内存预算（零依赖）</li>
+        <li>指标计数与审计留证，单二进制即可嵌入</li>
+      </ul>
+      <div class="chips"><span class="chip">queue</span><span class="chip">runtime</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>零运行时依赖</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>高性能低开销</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>模块化可扩展</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M5 13 10 18 20 6"/></svg>跨语言保真</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/></svg>开箱即用</div>
+  </div>
+</div>
+</body>
+</html>
