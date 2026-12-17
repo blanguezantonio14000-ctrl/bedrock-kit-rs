@@ -18,20 +18,20 @@
 
 ## 一、架构（对齐架构图）
 
-完整架构图见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（Mermaid 分层图 + 三版演进）。
+![BedrockKit Rust 高性能运行时架构](docs/images/architecture.png)
 
-```
-应用层（招聘/考试/企业服务）
-        ↓
-流量接入：HTTP/HTTPS(axum) · WebSocket · gRPC(tonic) · 多租户
-        ↓
-BedrockKit Runtime 核心：
-  安全防护(v2) · 流量控制(v1) · 调度执行(v1) · 内存管理(v1) · 可观测(v1) · 分布式协调(v3)
-        ↓
-可选组件(v1，零依赖)：脱敏 · 签名 · 相似度 · 防作弊 · DB队列
-        ↓
-适配层(可选)：PostgreSQL(v2) · Redis(v2) · Kafka(v3) · ES(v3) · MinIO(v3) · OTel(v3)
-```
+分层职责：
+
+| 层 | 内容 |
+| --- | --- |
+| 应用层 | 招聘 / 考试 / 企业服务等业务系统（可选接入） |
+| 流量接入 | HTTP/HTTPS（axum） · gRPC（tonic） · WebSocket · 多租户 |
+| Runtime 核心 | 安全防护 · 流量控制 · 调度执行 · 内存管理 · 可观测 · 分布式协调 |
+| 可选组件 | Java / TypeScript 业务组件，按需集成，核心零依赖 |
+| 适配层 | PostgreSQL · Redis · Kafka · Elasticsearch · Prometheus · MinIO |
+| 设计目标 | 高性能低开销 · 内存安全可控 · 模块化可扩展 · 跨语言生态兼容 · 开箱即用 |
+
+文字版 Mermaid 分层图与三版演进见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ---
 
