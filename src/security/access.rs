@@ -64,8 +64,8 @@ impl AccessController {
         match map.get(&(resource.to_string(), action.to_string())) {
             None => Decision::Deny,
             Some(p) => {
-                let role_ok = p.allow_roles.is_empty()
-                    || p.allow_roles.iter().any(|r| ctx.has_role(r));
+                let role_ok =
+                    p.allow_roles.is_empty() || p.allow_roles.iter().any(|r| ctx.has_role(r));
                 let claim_ok = p
                     .require_claims
                     .iter()
@@ -106,7 +106,11 @@ mod tests {
     fn role_and_abac() {
         let ac = AccessController::new();
         ac.set_policy("doc", "read", Policy::role("reader"));
-        ac.set_policy("doc", "delete", Policy::role("admin").with_claim("tier", "pro"));
+        ac.set_policy(
+            "doc",
+            "delete",
+            Policy::role("admin").with_claim("tier", "pro"),
+        );
 
         let admin_pro = TenantContext::new(TenantId::new("t1"), "u1")
             .with_role("admin")

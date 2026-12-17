@@ -22,8 +22,14 @@ fn security_chain() {
 
     let guard = NonceGuard::new(300);
     let ts = NonceGuard::now().to_string();
-    assert_eq!(ReplayVerdict::Fresh, guard.check_and_mark(&ts, "n1", NonceGuard::now()));
-    assert_eq!(ReplayVerdict::Replayed, guard.check_and_mark(&ts, "n1", NonceGuard::now()));
+    assert_eq!(
+        ReplayVerdict::Fresh,
+        guard.check_and_mark(&ts, "n1", NonceGuard::now())
+    );
+    assert_eq!(
+        ReplayVerdict::Replayed,
+        guard.check_and_mark(&ts, "n1", NonceGuard::now())
+    );
 }
 
 #[cfg(feature = "coordination")]

@@ -20,7 +20,10 @@ impl TokenBucket {
     pub fn new(capacity: f64, refill_per_sec: f64) -> Self {
         assert!(capacity > 0.0, "capacity 必须为正");
         // refill 速率允许为 0（一次性配额桶），但不允许为负或非有限值
-        assert!(refill_per_sec >= 0.0 && refill_per_sec.is_finite(), "refill_per_sec 不能为负或 NaN");
+        assert!(
+            refill_per_sec >= 0.0 && refill_per_sec.is_finite(),
+            "refill_per_sec 不能为负或 NaN"
+        );
         Self {
             capacity,
             tokens: capacity,
@@ -114,7 +117,10 @@ impl ConcurrencyQuota {
     pub fn new(limit: usize) -> Self {
         assert!(limit > 0, "limit 必须为正");
         Self {
-            state: Mutex::new(QuotaState { in_flight: 0, limit }),
+            state: Mutex::new(QuotaState {
+                in_flight: 0,
+                limit,
+            }),
         }
     }
 
@@ -186,7 +192,10 @@ impl CircuitBreaker {
     /// 构造：连续失败 `failure_threshold` 次熔断，冷却 `cooldown` 后半开。
     pub fn new(failure_threshold: u32, cooldown: Duration) -> Self {
         Self {
-            state: Mutex::new(BreakerState { failures: 0, open_at: None }),
+            state: Mutex::new(BreakerState {
+                failures: 0,
+                open_at: None,
+            }),
             failure_threshold,
             cooldown,
         }

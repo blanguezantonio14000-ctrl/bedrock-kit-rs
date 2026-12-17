@@ -22,7 +22,11 @@ impl MemoryBudget {
     /// 构造：总预算 `limit` 字节。
     pub fn new(limit: u64) -> Self {
         Self {
-            state: Mutex::new(BudgetState { limit, used: 0, peak: 0 }),
+            state: Mutex::new(BudgetState {
+                limit,
+                used: 0,
+                peak: 0,
+            }),
         }
     }
 

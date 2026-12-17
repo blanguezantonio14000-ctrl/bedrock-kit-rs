@@ -44,7 +44,11 @@ pub fn find_suspects(texts: &[&str], threshold: f64) -> Vec<Pair> {
         for j in (i + 1)..texts.len() {
             let score = of(texts[i], texts[j]);
             if score >= threshold {
-                out.push(Pair { i, j, similarity: score });
+                out.push(Pair {
+                    i,
+                    j,
+                    similarity: score,
+                });
             }
         }
     }
@@ -114,16 +118,28 @@ mod tests {
 
     #[test]
     fn chinese_cases() {
-        assert!(near(1.0, of("数据库索引的底层原理是B加树", "数据库索引的底层原理是B加树")));
+        assert!(near(
+            1.0,
+            of("数据库索引的底层原理是B加树", "数据库索引的底层原理是B加树")
+        ));
         let diff = of("缓存穿透用布隆过滤器解决", "分布式锁用redis的setnx实现");
         assert!(diff < 0.3, "实际={}", diff);
-        let near_case = of("线程安全依靠锁和原子类保证并发正确", "线程安全依靠锁和原子类保证并发的准确性");
+        let near_case = of(
+            "线程安全依靠锁和原子类保证并发正确",
+            "线程安全依靠锁和原子类保证并发的准确性",
+        );
         assert!(near_case >= 0.5, "实际={}", near_case);
     }
 
     #[test]
     fn english_and_boundaries() {
-        assert!(near(1.0, of("redis cache and database lock", "redis cache and database lock")));
+        assert!(near(
+            1.0,
+            of(
+                "redis cache and database lock",
+                "redis cache and database lock"
+            )
+        ));
         let diff = of("redis cache database", "kafka queue stream");
         assert!(diff < 0.2, "实际={}", diff);
         assert!(near(1.0, of("", "")));

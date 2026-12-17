@@ -6,7 +6,14 @@ use bedrock_kit_rs::transport::http::{build_router, AppState, ServeConfig};
 use std::sync::Arc;
 use tower::ServiceExt;
 
-fn sign_headers(secret: &str, method: &str, path: &str, ts: &str, nonce: &str, tenant: &str) -> Vec<(&'static str, String)> {
+fn sign_headers(
+    secret: &str,
+    method: &str,
+    path: &str,
+    ts: &str,
+    nonce: &str,
+    tenant: &str,
+) -> Vec<(&'static str, String)> {
     let sig = bedrock_kit_rs::sign::sign(secret, method, path, ts, nonce);
     vec![
         ("X-Tenant-Id", tenant.to_string()),

@@ -65,7 +65,9 @@ impl ConfigCenter {
 
     /// 读取整数配置，解析失败返回默认值。
     pub fn get_u64_or(&self, key: &str, default: u64) -> u64 {
-        self.get(key).and_then(|v| v.parse().ok()).unwrap_or(default)
+        self.get(key)
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(default)
     }
 
     /// 快照。

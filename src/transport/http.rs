@@ -3,12 +3,12 @@
 //! 中间件顺序：限流 → 租户上下文 → 签名校验 → nonce 防重放 → 防注入 → 业务处理。
 //! 所有安全能力复用本 crate 的零依赖实现（security / sign / runtime）。
 
+use crate::runtime::metrics::Registry;
+use crate::runtime::rate_limit::TokenBucket;
 use crate::security::access::{AccessController, Decision, Policy};
 use crate::security::injection;
 use crate::security::nonce::{NonceGuard, ReplayVerdict};
 use crate::security::tenant::{TenantContext, TenantId, TenantIsolator};
-use crate::runtime::metrics::Registry;
-use crate::runtime::rate_limit::TokenBucket;
 use axum::extract::{Request, State, WebSocketUpgrade};
 use axum::http::{header::HeaderMap, StatusCode};
 use axum::middleware::{self, Next};
@@ -150,9 +150,7 @@ async fn ws_upgrade(ws: WebSocketUpgrade) -> Response {
         // 最小回声：收到文本帧原样返回，便于验证 WS 接入链路。
         while let Some(Ok(msg)) = socket.recv().await {
             if let axum::extract::ws::Message::Text(text) = msg {
-                let _ = socket
-                    .send(axum::extract::ws::Message::Text(text))
-                    .await;
+                let _ = socket.send(axum::extract::ws::Message::Text(text)).await;
             }
         }
     })
@@ -224,7 +222,10 @@ async fn auth_guard(State(state): State<Arc<AppState>>, req: Request, next: Next
     }
 
     // 3) nonce 防重放
-    match state.nonce_guard.check_and_mark(&ts, &nonce, NonceGuard::now()) {
+    match state
+        .nonce_guard
+        .check_and_mark(&ts, &nonce, NonceGuard::now())
+    {
         ReplayVerdict::Fresh => {}
         ReplayVerdict::Stale => return unauthorized("时间戳超出窗口"),
         ReplayVerdict::Replayed => {
@@ -236,7 +237,9 @@ async fn auth_guard(State(state): State<Arc<AppState>>, req: Request, next: Next
     // 4) 访问控制：配置了策略则严格执行（默认拒绝）；未配置则退化为签名+租户校验通过。
     let resource = path.trim_start_matches('/').split('/').next().unwrap_or("");
     let action = method.as_str();
-    if state.access.has_any_policy() && state.access.decide(&ctx, resource, action) == Decision::Deny {
+    if state.access.has_any_policy()
+        && state.access.decide(&ctx, resource, action) == Decision::Deny
+    {
         state.metrics.inc("access_denied", 1);
         return (StatusCode::FORBIDDEN, "访问被拒绝").into_response();
     }

@@ -42,7 +42,11 @@ impl DistributedLock {
 
     /// 尝试获取锁：`ttl_ms` 为租约时长，超时自动释放（防死锁）。
     /// 返回 Some(守卫) 表示获取成功。
-    pub async fn try_lock(&self, name: &str, ttl_ms: u64) -> Result<Option<LockGuard>, redis::RedisError> {
+    pub async fn try_lock(
+        &self,
+        name: &str,
+        ttl_ms: u64,
+    ) -> Result<Option<LockGuard>, redis::RedisError> {
         let key = self.key(name);
         let token = format!("{}-{}", Self::now_ms(), std::process::id());
         let mut conn = self.conn.clone();

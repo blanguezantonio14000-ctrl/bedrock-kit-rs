@@ -14,7 +14,12 @@ fn main() {
         let _ = black_box(mask_bench(text));
     }
     let elapsed = start.elapsed();
-    println!("mask redact: {} ops in {:?} ({:.0} ops/s)", n, elapsed, n as f64 / elapsed.as_secs_f64());
+    println!(
+        "mask redact: {} ops in {:?} ({:.0} ops/s)",
+        n,
+        elapsed,
+        n as f64 / elapsed.as_secs_f64()
+    );
 }
 
 fn mask_bench(text: &str) -> String {

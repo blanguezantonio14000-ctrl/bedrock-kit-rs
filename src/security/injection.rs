@@ -76,10 +76,14 @@ pub fn detect_path_traversal(input: &str) -> Option<Finding> {
 
 /// 全量扫描，返回所有类别的命中（每类最多一条）。
 pub fn detect_all(input: &str) -> Vec<Finding> {
-    [detect_sql(input), detect_xss(input), detect_path_traversal(input)]
-        .into_iter()
-        .flatten()
-        .collect()
+    [
+        detect_sql(input),
+        detect_xss(input),
+        detect_path_traversal(input),
+    ]
+    .into_iter()
+    .flatten()
+    .collect()
 }
 
 /// 是否可疑（任一命中）。
@@ -100,8 +104,14 @@ mod tests {
 
     #[test]
     fn detects_xss_and_traversal() {
-        assert_eq!(Some(InjectionKind::Xss), detect_xss("<script>alert(1)</script>").map(|f| f.kind));
-        assert_eq!(Some(InjectionKind::PathTraversal), detect_path_traversal("../../etc/passwd").map(|f| f.kind));
+        assert_eq!(
+            Some(InjectionKind::Xss),
+            detect_xss("<script>alert(1)</script>").map(|f| f.kind)
+        );
+        assert_eq!(
+            Some(InjectionKind::PathTraversal),
+            detect_path_traversal("../../etc/passwd").map(|f| f.kind)
+        );
         assert!(detect_path_traversal("%2e%2e%2fsecret").is_some());
     }
 

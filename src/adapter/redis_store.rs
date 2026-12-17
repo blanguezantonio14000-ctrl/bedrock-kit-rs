@@ -34,7 +34,12 @@ impl RedisStore {
     }
 
     /// 写入字符串缓存（带过期秒数）。
-    pub async fn set_ex(&self, key: &str, value: &str, ttl_secs: u64) -> Result<(), redis::RedisError> {
+    pub async fn set_ex(
+        &self,
+        key: &str,
+        value: &str,
+        ttl_secs: u64,
+    ) -> Result<(), redis::RedisError> {
         self.conn
             .clone()
             .set_ex(self.key(key), value, ttl_secs)
@@ -57,7 +62,12 @@ impl RedisStore {
     }
 
     /// 是否允许请求（固定窗口限流）：窗口内计数 <= limit 放行。
-    pub async fn allow(&self, key: &str, limit: i64, window_secs: u64) -> Result<bool, redis::RedisError> {
+    pub async fn allow(
+        &self,
+        key: &str,
+        limit: i64,
+        window_secs: u64,
+    ) -> Result<bool, redis::RedisError> {
         let n = self.incr_window(key, window_secs).await?;
         Ok(n <= limit)
     }

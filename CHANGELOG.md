@@ -36,6 +36,11 @@
 - `cargo test --features full`：81 项全绿（65 单测 + 16 集成）。
 - 14 个 feature 独立编译通过；clippy -D warnings 通过。
 
+### 版本命名对齐
+- Cargo 包版本由 `0.3.0` 对齐为 `3.0.0`，与 `v3.0.0` tag 及三版演进编号（v1/v2/v3）一致。
+- README 依赖示例同步为 `version = "3"`。
+- 提交前执行 `cargo fmt --all`，修复 CI 的 `cargo fmt --check` 失败项。
+
 ---
 
 ## [v2.0.0] — 运行时扩展版

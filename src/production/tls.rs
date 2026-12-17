@@ -27,7 +27,8 @@ impl TlsConfig {
             if !path.exists() {
                 return Err(format!("TLS 文件不存在: {}", p));
             }
-            let meta = std::fs::metadata(path).map_err(|e| format!("读取 TLS 文件失败 {}: {}", p, e))?;
+            let meta =
+                std::fs::metadata(path).map_err(|e| format!("读取 TLS 文件失败 {}: {}", p, e))?;
             if meta.len() == 0 {
                 return Err(format!("TLS 文件为空: {}", p));
             }

@@ -13,7 +13,9 @@ fn sign_vector_parity() {
 #[cfg(feature = "mask")]
 #[test]
 fn mask_parity() {
-    let out = bedrock_kit_rs::mask::redact("联系 13800138000 邮箱 zhangsan@example.com 身份证 110101199001011234");
+    let out = bedrock_kit_rs::mask::redact(
+        "联系 13800138000 邮箱 zhangsan@example.com 身份证 110101199001011234",
+    );
     assert!(out.contains("138****8000"));
     assert!(out.contains("z***@example.com"));
     assert!(out.contains("110101********1234"));
@@ -23,15 +25,27 @@ fn mask_parity() {
 #[cfg(all(feature = "similarity"))]
 #[test]
 fn similarity_parity() {
-    assert!((bedrock_kit_rs::similarity::of("缓存穿透用布隆过滤器解决", "分布式锁用redis的setnx实现") - 0.0).abs() < 0.3);
-    assert!((bedrock_kit_rs::similarity::of("线程安全依靠锁和原子类保证并发正确", "线程安全依靠锁和原子类保证并发正确") - 1.0).abs() < 0.001);
+    assert!(
+        (bedrock_kit_rs::similarity::of("缓存穿透用布隆过滤器解决", "分布式锁用redis的setnx实现")
+            - 0.0)
+            .abs()
+            < 0.3
+    );
+    assert!(
+        (bedrock_kit_rs::similarity::of(
+            "线程安全依靠锁和原子类保证并发正确",
+            "线程安全依靠锁和原子类保证并发正确"
+        ) - 1.0)
+            .abs()
+            < 0.001
+    );
 }
 
 #[cfg(feature = "runtime")]
 #[test]
 fn runtime_smoke() {
-    use bedrock_kit_rs::runtime::rate_limit::TokenBucket;
     use bedrock_kit_rs::runtime::concurrency::BoundedPriorityQueue;
+    use bedrock_kit_rs::runtime::rate_limit::TokenBucket;
     let mut bucket = TokenBucket::new(1.0, 0.0);
     assert!(bucket.try_consume(1.0));
     assert!(!bucket.try_consume(1.0));

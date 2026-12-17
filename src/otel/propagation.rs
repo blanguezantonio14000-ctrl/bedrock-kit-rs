@@ -37,7 +37,10 @@ mod tests {
     fn extract_from_header() {
         let mut h = HeaderMap::new();
         let ctx = TraceContext::new();
-        h.insert("traceparent", HeaderValue::from_str(&ctx.to_traceparent()).unwrap());
+        h.insert(
+            "traceparent",
+            HeaderValue::from_str(&ctx.to_traceparent()).unwrap(),
+        );
         let got = extract_context(&h);
         assert_eq!(ctx.trace_id, got.trace_id);
     }

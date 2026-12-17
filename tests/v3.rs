@@ -73,7 +73,9 @@ fn kafka_event_publish() {
     let rt = Runtime::new().unwrap();
     rt.block_on(async {
         let p = InMemoryPublisher::new();
-        p.publish(&EventEnvelope::new("orders", None, "payload")).await.unwrap();
+        p.publish(&EventEnvelope::new("orders", None, "payload"))
+            .await
+            .unwrap();
         assert_eq!(1, p.published().len());
     });
 }
@@ -98,5 +100,8 @@ fn minio_presign() {
 fn otel_export_payload() {
     use bedrock_kit_rs::otel::OtlpExporter;
     let p = OtlpExporter::build_payload(&[("req".into(), 3)]);
-    assert_eq!("req", p["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0]["name"]);
+    assert_eq!(
+        "req",
+        p["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0]["name"]
+    );
 }

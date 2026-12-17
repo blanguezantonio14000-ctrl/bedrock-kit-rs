@@ -3,5 +3,5 @@
 pub mod prometheus;
 pub mod trace;
 
-pub use prometheus::{CounterVec, GaugeVec, render_prometheus};
+pub use prometheus::{render_prometheus, CounterVec, GaugeVec};
 pub use trace::{TraceContext, TraceId};

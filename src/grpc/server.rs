@@ -13,7 +13,10 @@ pub struct BedrockGrpcService;
 
 #[tonic::async_trait]
 impl BedrockGateway for BedrockGrpcService {
-    async fn redact(&self, request: Request<RedactRequest>) -> Result<Response<RedactResponse>, Status> {
+    async fn redact(
+        &self,
+        request: Request<RedactRequest>,
+    ) -> Result<Response<RedactResponse>, Status> {
         let text = &request.into_inner().text;
         let redacted = crate::mask::redact(text);
         let contains = crate::mask::contains_sensitive(text);
@@ -32,13 +35,19 @@ impl BedrockGateway for BedrockGrpcService {
         Ok(Response::new(SignResponse { signature: sig }))
     }
 
-    async fn similarity(&self, request: Request<SimilarityRequest>) -> Result<Response<SimilarityResponse>, Status> {
+    async fn similarity(
+        &self,
+        request: Request<SimilarityRequest>,
+    ) -> Result<Response<SimilarityResponse>, Status> {
         let r = request.into_inner();
         let score = crate::similarity::of(&r.a, &r.b);
         Ok(Response::new(SimilarityResponse { score }))
     }
 
-    async fn health(&self, _request: Request<HealthRequest>) -> Result<Response<HealthResponse>, Status> {
+    async fn health(
+        &self,
+        _request: Request<HealthRequest>,
+    ) -> Result<Response<HealthResponse>, Status> {
         Ok(Response::new(HealthResponse {
             status: "ok".to_string(),
             version: crate::VERSION.to_string(),

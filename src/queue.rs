@@ -65,7 +65,12 @@ pub fn is_lease_expired(lease_until: Option<i64>, now: i64) -> bool {
 }
 
 /// 是否可被领取：状态为 PENDING，等待时间已到，且租约为空或已过期。
-pub fn is_claimable(status: Status, next_retry_at: i64, lease_until: Option<i64>, now: i64) -> bool {
+pub fn is_claimable(
+    status: Status,
+    next_retry_at: i64,
+    lease_until: Option<i64>,
+    now: i64,
+) -> bool {
     status == Status::Pending
         && next_retry_at <= now
         && lease_until.map(|t| t <= now).unwrap_or(true)

@@ -188,13 +188,22 @@ mod tests {
         assert_eq!(a, b);
         assert_ne!(a, c);
         assert_eq!(64, a.len());
-        assert!(a.chars().all(|ch| ch.is_ascii_hexdigit() && !ch.is_ascii_uppercase()));
+        assert!(a
+            .chars()
+            .all(|ch| ch.is_ascii_hexdigit() && !ch.is_ascii_uppercase()));
     }
 
     #[test]
     fn auto_submit_and_dedupe() {
-        let two = [ev(EventType::Blur, 1, Severity::Mid), ev(EventType::Visibility, 2, Severity::Mid)];
-        let three = [ev(EventType::Blur, 1, Severity::Mid), ev(EventType::Visibility, 2, Severity::Mid), ev(EventType::FullscreenExit, 3, Severity::Mid)];
+        let two = [
+            ev(EventType::Blur, 1, Severity::Mid),
+            ev(EventType::Visibility, 2, Severity::Mid),
+        ];
+        let three = [
+            ev(EventType::Blur, 1, Severity::Mid),
+            ev(EventType::Visibility, 2, Severity::Mid),
+            ev(EventType::FullscreenExit, 3, Severity::Mid),
+        ];
         assert!(!should_auto_submit(&two));
         assert!(should_auto_submit(&three));
         assert_eq!(3, AUTO_SUBMIT_SWITCH_THRESHOLD);
@@ -207,13 +216,25 @@ mod tests {
         ];
         let out = dedupe_burst(&events, 1000);
         assert_eq!(3, out.len());
-        assert_eq!(vec![1000, 3000, 3100], out.iter().map(|e| e.ts).collect::<Vec<_>>());
+        assert_eq!(
+            vec![1000, 3000, 3100],
+            out.iter().map(|e| e.ts).collect::<Vec<_>>()
+        );
     }
 
     #[test]
     fn severity_aggregation() {
-        assert_eq!(Severity::Mid, overall_severity(&[ev(EventType::Blur, 1, Severity::Mid)]));
-        assert_eq!(Severity::High, overall_severity(&[ev(EventType::Blur, 1, Severity::Mid), ev(EventType::Zoom, 2, Severity::High)]));
+        assert_eq!(
+            Severity::Mid,
+            overall_severity(&[ev(EventType::Blur, 1, Severity::Mid)])
+        );
+        assert_eq!(
+            Severity::High,
+            overall_severity(&[
+                ev(EventType::Blur, 1, Severity::Mid),
+                ev(EventType::Zoom, 2, Severity::High)
+            ])
+        );
         assert_eq!(Severity::Low, overall_severity(&[]));
     }
 }

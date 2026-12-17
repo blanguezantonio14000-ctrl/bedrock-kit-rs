@@ -3,13 +3,13 @@
 //! 对应架构图「适配层 Adapters」：PostgreSQL / Redis / Kafka / ES / Prometheus / MinIO。
 //! 本版实现 Postgres 任务队列与 Redis 存储；其余留待后续。
 
+#[cfg(feature = "adapter-es")]
+pub mod elasticsearch;
+#[cfg(feature = "adapter-kafka")]
+pub mod kafka;
+#[cfg(feature = "adapter-minio")]
+pub mod minio;
 #[cfg(feature = "adapter-postgres")]
 pub mod postgres;
 #[cfg(feature = "adapter-redis")]
 pub mod redis_store;
-#[cfg(feature = "adapter-kafka")]
-pub mod kafka;
-#[cfg(feature = "adapter-es")]
-pub mod elasticsearch;
-#[cfg(feature = "adapter-minio")]
-pub mod minio;

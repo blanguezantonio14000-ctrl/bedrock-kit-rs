@@ -33,24 +33,18 @@
 
 #[cfg(feature = "mask")]
 pub mod mask;
-#[cfg(feature = "sign")]
-pub mod sign;
-#[cfg(feature = "similarity")]
-pub mod similarity;
 #[cfg(feature = "proctor")]
 pub mod proctor;
 #[cfg(feature = "queue")]
 pub mod queue;
 #[cfg(feature = "runtime")]
 pub mod runtime;
+#[cfg(feature = "sign")]
+pub mod sign;
+#[cfg(feature = "similarity")]
+pub mod similarity;
 
 // ---- 第二版新增 ----
-/// 安全防护层（租户隔离 / 访问控制 / 防注入 / nonce）。
-#[cfg(feature = "security")]
-pub mod security;
-/// 流量接入层（HTTP/HTTPS / WebSocket）。
-#[cfg(feature = "transport")]
-pub mod transport;
 /// 适配层（Postgres / Redis / Kafka / ES / MinIO）。
 #[cfg(any(
     feature = "adapter-postgres",
@@ -66,17 +60,23 @@ pub mod coordination;
 /// 可观测导出层（Prometheus / 链路追踪）。
 #[cfg(feature = "observability")]
 pub mod observability;
+/// 安全防护层（租户隔离 / 访问控制 / 防注入 / nonce）。
+#[cfg(feature = "security")]
+pub mod security;
+/// 流量接入层（HTTP/HTTPS / WebSocket）。
+#[cfg(feature = "transport")]
+pub mod transport;
 
 // ---- 第三版新增 ----
 /// gRPC 接入层（tonic + prost）。
 #[cfg(feature = "grpc")]
 pub mod grpc;
-/// 生产级部署层（TLS / 优雅关闭 / K8s 探针 / 配置中心）。
-#[cfg(feature = "production")]
-pub mod production;
 /// OTel 层（trace 传播 / OTLP 导出）。
 #[cfg(feature = "otel")]
 pub mod otel;
+/// 生产级部署层（TLS / 优雅关闭 / K8s 探针 / 配置中心）。
+#[cfg(feature = "production")]
+pub mod production;
 
 /// crate 版本标识，便于嵌入方在启动时记录。
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

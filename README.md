@@ -64,13 +64,13 @@ BedrockKit Runtime 核心：
 
 ```toml
 # v1 核心（零依赖）
-bedrock-kit-rs = "0.3"
+bedrock-kit-rs = "3"
 
 # v3 全量
-bedrock-kit-rs = { version = "0.3", features = ["v3"] }
+bedrock-kit-rs = { version = "3", features = ["v3"] }
 
 # 按需组合
-bedrock-kit-rs = { version = "0.3", features = ["grpc", "production", "otel"] }
+bedrock-kit-rs = { version = "3", features = ["grpc", "production", "otel"] }
 ```
 
 ```rust

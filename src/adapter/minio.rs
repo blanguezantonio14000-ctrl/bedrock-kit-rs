@@ -94,10 +94,7 @@ impl MinioClient {
 
     /// 删除对象。
     pub async fn delete_object(&self, object_key: &str) -> Result<bool, String> {
-        let url = format!(
-            "{}/{}/{}",
-            self.cfg.endpoint, self.cfg.bucket, object_key
-        );
+        let url = format!("{}/{}/{}", self.cfg.endpoint, self.cfg.bucket, object_key);
         let resp = self
             .http
             .delete(&url)
@@ -127,7 +124,10 @@ mod tests {
         let a = MinioClient::signing_key("secret", "20260101", "us-east-1", "s3");
         let b = MinioClient::signing_key("secret", "20260101", "us-east-1", "s3");
         assert_eq!(a, b);
-        assert_ne!(a, MinioClient::signing_key("other", "20260101", "us-east-1", "s3"));
+        assert_ne!(
+            a,
+            MinioClient::signing_key("other", "20260101", "us-east-1", "s3")
+        );
     }
 
     #[test]

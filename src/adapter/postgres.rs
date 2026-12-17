@@ -3,7 +3,7 @@
 //! SQL 语义与第一版 Java `JdbcTaskQueueStore` / `task_queue_mysql.sql` 一致：
 //! biz_key 唯一幂等、lease CAS 抢占、指数退避、死信。表名构造时做标识符白名单校验。
 
-use crate::queue::{Task, Status};
+use crate::queue::{Status, Task};
 use async_trait::async_trait;
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, Row};
@@ -15,7 +15,8 @@ use sqlx::{PgPool, Row};
 #[async_trait]
 pub trait AsyncTaskQueueStore: Send + Sync {
     /// 幂等入队：同 biz_key 返回已存在 id。
-    async fn enqueue(&self, biz_key: &str, task_type: &str, payload: &str, max_attempt: i32) -> i64;
+    async fn enqueue(&self, biz_key: &str, task_type: &str, payload: &str, max_attempt: i32)
+        -> i64;
     /// 领取一个可执行任务。
     async fn claim_one(&self, worker_id: &str, lease_seconds: i64, limit: usize) -> Option<i64>;
     /// 回收过期租约，返回条数。
@@ -40,13 +41,20 @@ pub struct PgTaskQueueStore {
 
 impl PgTaskQueueStore {
     /// 连接池方式构造。
-    pub async fn connect(url: &str, table: &str, backoff_cap_seconds: i64) -> Result<Self, sqlx::Error> {
+    pub async fn connect(
+        url: &str,
+        table: &str,
+        backoff_cap_seconds: i64,
+    ) -> Result<Self, sqlx::Error> {
         if !is_ident(table) {
             return Err(sqlx::Error::Configuration(
                 format!("表名不是合法 SQL 标识符: {}", table).into(),
             ));
         }
-        let pool = PgPoolOptions::new().max_connections(10).connect(url).await?;
+        let pool = PgPoolOptions::new()
+            .max_connections(10)
+            .connect(url)
+            .await?;
         Ok(Self {
             pool,
             table: table.to_string(),
@@ -118,7 +126,13 @@ fn parse_status(s: &str) -> Status {
 
 #[async_trait]
 impl AsyncTaskQueueStore for PgTaskQueueStore {
-    async fn enqueue(&self, biz_key: &str, task_type: &str, payload: &str, max_attempt: i32) -> i64 {
+    async fn enqueue(
+        &self,
+        biz_key: &str,
+        task_type: &str,
+        payload: &str,
+        max_attempt: i32,
+    ) -> i64 {
         let sql = format!(
             "INSERT INTO {} (biz_key, task_type, payload, max_attempt)
              VALUES ($1, $2, $3, $4)
@@ -130,7 +144,11 @@ impl AsyncTaskQueueStore for PgTaskQueueStore {
             .bind(biz_key)
             .bind(task_type)
             .bind(payload)
-            .bind(if max_attempt > 0 { max_attempt } else { crate::queue::DEFAULT_MAX_ATTEMPT })
+            .bind(if max_attempt > 0 {
+                max_attempt
+            } else {
+                crate::queue::DEFAULT_MAX_ATTEMPT
+            })
             .fetch_one(&self.pool)
             .await
             .expect("入队失败");
@@ -235,7 +253,9 @@ impl AsyncTaskQueueStore for PgTaskQueueStore {
             .fetch_optional(&self.pool)
             .await
             .expect("读取失败任务失败");
-        let Some((attempt, max_attempt)) = row else { return };
+        let Some((attempt, max_attempt)) = row else {
+            return;
+        };
         let next = attempt + 1;
         if crate::queue::should_dead_letter(next, max_attempt) {
             let dead = format!(

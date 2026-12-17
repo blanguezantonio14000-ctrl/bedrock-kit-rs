@@ -131,7 +131,11 @@ impl WorkerPool {
     pub fn new(limit: usize) -> Self {
         assert!(limit > 0, "limit 必须为正");
         Self {
-            state: Mutex::new(PoolState { active: 0, limit, completed: 0 }),
+            state: Mutex::new(PoolState {
+                active: 0,
+                limit,
+                completed: 0,
+            }),
         }
     }
 

@@ -43,14 +43,16 @@ pub struct RedlockGuard {
 
 impl Redlock {
     /// 用多个已有 Redis 连接构造 Redlock。
-    pub fn new(
-        conns: Vec<redis::aio::MultiplexedConnection>,
-        prefix: impl Into<String>,
-    ) -> Self {
+    pub fn new(conns: Vec<redis::aio::MultiplexedConnection>, prefix: impl Into<String>) -> Self {
         let prefix = prefix.into();
         let nodes: Vec<_> = conns
             .into_iter()
-            .map(|c| std::sync::Arc::new(Node { conn: c, prefix: prefix.clone() }))
+            .map(|c| {
+                std::sync::Arc::new(Node {
+                    conn: c,
+                    prefix: prefix.clone(),
+                })
+            })
             .collect();
         let quorum = nodes.len() / 2 + 1;
         Self {
@@ -78,7 +80,11 @@ impl Redlock {
     }
 
     /// 尝试获取锁：多数派节点成功且有效时间 > 0 才算成功。
-    pub async fn lock(&self, resource: &str, ttl: Duration) -> Result<Option<RedlockGuard>, redis::RedisError> {
+    pub async fn lock(
+        &self,
+        resource: &str,
+        ttl: Duration,
+    ) -> Result<Option<RedlockGuard>, redis::RedisError> {
         if self.nodes.is_empty() {
             return Ok(None);
         }
@@ -206,7 +212,9 @@ mod tests {
         let ttl = Duration::from_secs(10);
         let elapsed = Duration::from_millis(100);
         let drift = (ttl.as_secs_f64() * 0.01 + 0.002) as u64;
-        let validity = ttl.saturating_sub(elapsed).saturating_sub(Duration::from_secs(drift));
+        let validity = ttl
+            .saturating_sub(elapsed)
+            .saturating_sub(Duration::from_secs(drift));
         assert!(validity > Duration::ZERO);
         assert!(validity < ttl);
     }

@@ -17,7 +17,9 @@ pub struct Counter {
 impl Counter {
     /// 新建为 0。
     pub fn new() -> Self {
-        Self { value: AtomicU64::new(0) }
+        Self {
+            value: AtomicU64::new(0),
+        }
     }
 
     /// 增加 `n`。
@@ -188,7 +190,10 @@ impl AlertSink {
         if alerts.iter().any(|a| a.message == message) {
             return;
         }
-        alerts.push(Alert { level, message: message.to_string() });
+        alerts.push(Alert {
+            level,
+            message: message.to_string(),
+        });
     }
 
     /// 当前告警列表。
@@ -198,7 +203,12 @@ impl AlertSink {
 
     /// 指定级别及以上的告警数。
     pub fn count_at_least(&self, level: AlertLevel) -> usize {
-        self.alerts.lock().unwrap().iter().filter(|a| a.level >= level).count()
+        self.alerts
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|a| a.level >= level)
+            .count()
     }
 }
 

@@ -31,7 +31,14 @@ pub fn sign(secret: &str, method: &str, path: &str, ts: &str, nonce: &str) -> St
 }
 
 /// 常量时间比较签名，避免时序侧信道。任意一侧非法 hex 都直接判假。
-pub fn verify(secret: &str, method: &str, path: &str, ts: &str, nonce: &str, provided: &str) -> bool {
+pub fn verify(
+    secret: &str,
+    method: &str,
+    path: &str,
+    ts: &str,
+    nonce: &str,
+    provided: &str,
+) -> bool {
     let expected = sign(secret, method, path, ts, nonce);
     constant_time_eq(expected.as_bytes(), provided.as_bytes())
 }
@@ -111,7 +118,8 @@ const K: [u32; 64] = [
 
 fn sha256(input: &[u8]) -> [u8; 32] {
     let mut h: [u32; 8] = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
     ];
 
     let bit_len = (input.len() as u64).wrapping_mul(8);
@@ -126,7 +134,12 @@ fn sha256(input: &[u8]) -> [u8; 32] {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 64];
         for (i, slot) in w[..16].iter_mut().enumerate() {
-            *slot = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            *slot = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
@@ -221,7 +234,10 @@ mod tests {
     fn sign_fixed_vector_from_java() {
         // 与 Java ServiceSigner 固定向量严格一致
         let sig = sign("test-secret", "get", "/api/v1/test", "1700000000", "abc123");
-        assert_eq!(sig, "c4dce9d484c80eecbbe48dd0299e353903178fbac13d12e074281b8864473afa");
+        assert_eq!(
+            sig,
+            "c4dce9d484c80eecbbe48dd0299e353903178fbac13d12e074281b8864473afa"
+        );
     }
 
     #[test]
@@ -231,7 +247,14 @@ mod tests {
         let path = "/api/v1/test";
         let sig = sign("test-secret", "POST", path, ts, nonce);
         assert!(verify("test-secret", "POST", path, ts, nonce, &sig));
-        assert!(!verify("test-secret", "POST", path, ts, nonce, &sig.to_ascii_uppercase()));
+        assert!(!verify(
+            "test-secret",
+            "POST",
+            path,
+            ts,
+            nonce,
+            &sig.to_ascii_uppercase()
+        ));
         assert!(!verify("wrong-secret", "POST", path, ts, nonce, &sig));
         assert!(!verify("test-secret", "POST", path, ts, nonce, ""));
         assert_eq!(32, new_nonce().len());
