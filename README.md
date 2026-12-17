@@ -20,6 +20,8 @@
 
 ![BedrockKit Rust 高性能运行时架构](docs/images/architecture.png)
 
+> 图为 1536×1024 架构图，各模块标有实现版本（v1/v2/v3）；源文件 `docs/images/architecture.html`，可用 Edge/Chromium headless 重新导出。
+
 分层职责：
 
 | 层 | 内容 |
