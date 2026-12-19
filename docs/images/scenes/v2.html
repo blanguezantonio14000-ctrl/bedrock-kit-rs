@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="grid"></div><div class="glow ga"></div><div class="glow gb"></div><div class="glow gc"></div>
+<div class="wrap">
+  <div class="badge">v2.0.0 · 运行时扩展版</div>
+  <header>
+    <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="#4fd2ff" stroke-width="2.2"/><path d="M24 3v14m0 14v14M6 13l18 10 18-10" fill="none" stroke="#4fd2ff" stroke-width="2"/></svg>
+    <h1>BedrockKit-rs <em>第二版</em> · 使用场景</h1>
+    <div class="sub">安全防护 <b>·</b> 流量接入 <b>·</b> 适配层 <b>·</b> 可观测</div>
+  </header>
+
+  <div class="scenes">
+    <div class="scene v2">
+      <div class="num">01</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V8l6-3v4l6-3v4l6-3v14z"/><path d="M7 12v1M11 12v1M15 12v1"/></svg>多租户 SaaS · 隔离管控</h2>
+      <div class="lead">多企业共用一个部署实例的权限边界</div>
+      <ul>
+        <li>租户上下文透传，资源归属校验防越权</li>
+        <li>RBAC + ABAC 双模访问控制，默认拒绝</li>
+        <li>nonce 时间窗防重放，SQL/XSS 注入检测</li>
+      </ul>
+      <div class="chips"><span class="chip v2">security</span><span class="chip v2">tenant</span></div>
+    </div>
+
+    <div class="scene v2">
+      <div class="num">02</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>企业 Web · 流量接入</h2>
+      <div class="lead">统一入口的 HTTP 与实时 WebSocket 服务</div>
+      <ul>
+        <li>HTTP/HTTPS 与 WebSocket 开箱接入</li>
+        <li>中间件链：限流 → 租户 → 签名 → 防重放 → 防注入</li>
+        <li>健康检查免鉴权，K8s 探活友好</li>
+      </ul>
+      <div class="chips"><span class="chip v2">transport</span><span class="chip v2">axum</span></div>
+    </div>
+
+    <div class="scene v2">
+      <div class="num">03</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>高并发 · 任务与缓存</h2>
+      <div class="lead">数据库真相源 + 缓存限流的可靠调度</div>
+      <ul>
+        <li>Postgres 队列：幂等入队 / 租约 CAS / 死信</li>
+        <li>Redis 固定窗口限流与字符串缓存</li>
+        <li>Redis 分布式锁保证多实例互斥执行</li>
+      </ul>
+      <div class="chips"><span class="chip v2">postgres</span><span class="chip v2">redis</span></div>
+    </div>
+
+    <div class="scene v2">
+      <div class="num">04</div>
+      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg>运维侧 · 可观测接入</h2>
+      <div class="lead">指标、审计与链路追踪的统一出口</div>
+      <ul>
+        <li>Prometheus 文本格式导出，无需绑定 SDK</li>
+        <li>审计日志环形缓冲，异常告警去重汇聚</li>
+        <li>W3C traceparent 链路追踪上下文</li>
+      </ul>
+      <div class="chips"><span class="chip v2">observability</span><span class="chip v2">metrics</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>分层安全防护</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18"/></svg>多协议接入</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>存储适配解耦</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg>可观测地基</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>核心零依赖</div>
+  </div>
+</div>
+</body>
+</html>

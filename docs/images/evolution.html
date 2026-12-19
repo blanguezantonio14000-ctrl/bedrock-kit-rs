@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1536px; height:1024px; overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:radial-gradient(ellipse at 50% -10%, #16357a 0%, #0d1f4d 40%, #081633 75%, #050e24 100%);
+    color:#eaf2ff; position:relative;
+  }
+  .grid { position:absolute; inset:0; pointer-events:none; opacity:.18;
+    background-image:linear-gradient(rgba(90,150,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,255,.15) 1px,transparent 1px);
+    background-size:48px 48px; mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%); }
+  .glow { position:absolute; pointer-events:none; border-radius:50%; filter:blur(70px); }
+  .g1 { width:520px; height:280px; top:-90px; left:50%; transform:translateX(-50%); background:rgba(40,110,240,.25); }
+  .g2 { width:360px; height:360px; bottom:-120px; left:80px; background:rgba(30,130,220,.12); }
+  .g3 { width:360px; height:360px; bottom:-120px; right:80px; background:rgba(120,60,220,.12); }
+  .wrap { position:relative; padding:24px 38px 20px; }
+  .ver { position:absolute; right:38px; top:28px; font-size:11px; color:#6f97d2; letter-spacing:1px; }
+  header { text-align:center; margin-bottom:8px; }
+  .logo { display:inline-flex; vertical-align:middle; width:42px; height:42px; margin-right:12px; }
+  header h1 { display:inline; font-size:38px; font-weight:800; color:#fff; letter-spacing:1px; }
+  header h1 em { font-style:normal; color:#4fd2ff; }
+  header .sub { margin-top:6px; font-size:16px; color:#8fb6ef; letter-spacing:6px; }
+  header .sub b { color:#4fd2ff; font-weight:400; }
+
+  .legend { display:flex; justify-content:center; gap:34px; margin:14px 0 10px; font-size:12px; color:#9dc0ea; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+  .legend i { width:11px; height:11px; border-radius:3px; display:inline-block; }
+
+  .flow { display:flex; align-items:stretch; gap:0; margin-top:6px; }
+  .stage { flex:1; border:1px solid rgba(70,140,240,.5); border-radius:16px; padding:18px 18px 16px;
+    background:linear-gradient(180deg,rgba(20,52,110,.75),rgba(12,34,78,.65));
+    box-shadow:0 0 22px rgba(30,100,220,.16),inset 0 0 30px rgba(40,110,230,.08); }
+  .stage.s2 { border-color:rgba(40,190,175,.6); background:linear-gradient(180deg,rgba(16,66,92,.75),rgba(10,40,66,.65));
+    box-shadow:0 0 22px rgba(30,170,160,.16),inset 0 0 30px rgba(40,180,170,.08); }
+  .stage.s3 { border-color:rgba(255,175,70,.6); background:linear-gradient(180deg,rgba(78,52,20,.72),rgba(46,30,14,.65));
+    box-shadow:0 0 22px rgba(230,150,50,.18),inset 0 0 30px rgba(240,170,60,.08); }
+  .st-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .st-tag { font-size:13px; padding:3px 10px; border-radius:10px; font-weight:700; letter-spacing:.5px;
+    background:rgba(70,150,240,.22); color:#8fc8ff; border:1px solid rgba(90,160,240,.5); }
+  .s2 .st-tag { background:rgba(40,200,180,.18); color:#6ce8d4; border-color:rgba(60,210,190,.5); }
+  .s3 .st-tag { background:rgba(255,180,60,.16); color:#ffcf85; border-color:rgba(255,190,80,.5); }
+  .st-num { font-size:44px; font-weight:800; color:rgba(120,170,230,.18); line-height:1; }
+  .s2 .st-num { color:rgba(90,220,200,.18); }
+  .s3 .st-num { color:rgba(255,190,100,.18); }
+  .st-title { font-size:22px; font-weight:700; margin:8px 0 3px; color:#eaf4ff; }
+  .s2 .st-title { color:#dffaf4; }
+  .s3 .st-title { color:#fff0d8; }
+  .st-desc { font-size:12px; color:#89abe0; margin-bottom:14px; letter-spacing:1px; }
+  .s2 .st-desc { color:#84c8c0; }
+  .s3 .st-desc { color:#d8b78a; }
+  .feat { border-top:1px solid rgba(90,150,240,.2); padding:11px 0 10px; }
+  .s2 .feat { border-color:rgba(70,190,175,.22); }
+  .s3 .feat { border-color:rgba(255,180,80,.22); }
+  .feat h4 { font-size:14px; color:#bcdcff; margin-bottom:7px; display:flex; align-items:center; gap:7px; }
+  .s2 .feat h4 { color:#a8e6dc; }
+  .s3 .feat h4 { color:#ffd8a0; }
+  .feat h4 .ico { width:15px; height:15px; stroke:#57b6ff; fill:none; stroke-width:1.8; }
+  .s2 .feat h4 .ico { stroke:#4fd2be; }
+  .s3 .feat h4 .ico { stroke:#ffbe63; }
+  .feat ul { list-style:none; }
+  .feat li { font-size:12px; color:#bcd6f5; line-height:19px; padding-left:15px; position:relative; }
+  .s2 .feat li { color:#b6e2dc; }
+  .s3 .feat li { color:#f0dcc0; }
+  .feat li::before { content:"✓"; position:absolute; left:0; color:#4fe0b0; font-weight:700; }
+  .s3 .feat li::before { color:#ffbe63; }
+  .chips { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:10px; padding:2px 8px; border-radius:9px; color:#8fc8ff;
+    background:rgba(70,150,240,.18); border:1px solid rgba(90,160,240,.4); }
+  .s2 .chip { color:#6ce8d4; background:rgba(40,200,180,.15); border-color:rgba(60,210,190,.4); }
+  .s3 .chip { color:#ffcf85; background:rgba(255,180,60,.14); border-color:rgba(255,190,80,.4); }
+
+  .arrow-col { width:46px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .arrow-col svg { width:40px; height:40px; stroke:#4fd2ff; fill:none; stroke-width:2; }
+  .base { margin-top:14px; border:1px solid rgba(70,140,240,.4); border-radius:12px;
+    background:linear-gradient(180deg,rgba(16,44,96,.7),rgba(10,28,66,.7)); padding:11px 0; display:flex; }
+  .base .b { flex:1; text-align:center; font-size:13px; color:#cfe4ff; border-left:1px solid rgba(90,150,240,.18); }
+  .base .b:first-child { border-left:none; }
+  .base .b b { display:block; font-size:15px; color:#7fd0ff; margin-bottom:2px; }
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="wrap">
+  <div class="ver">v1 → v2 → v3 · 2026</div>
+  <header>
+    <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="#4fd2ff" stroke-width="2.2"/><path d="M24 3v14m0 14v14M6 13l18 10 18-10" fill="none" stroke="#4fd2ff" stroke-width="2"/></svg>
+    <h1>BedrockKit-rs <em>功能迭代图</em></h1>
+    <div class="sub">内核保真 <b>→</b> 运行时扩展 <b>→</b> 企业商用</div>
+  </header>
+
+  <div class="legend">
+    <span><i style="background:#7fc0ff"></i>v1 内核保真</span>
+    <span><i style="background:#6ce8d4"></i>v2 运行时扩展</span>
+    <span><i style="background:#ffcf85"></i>v3 企业商用</span>
+    <span>核心层始终零依赖，重依赖全部可选 feature</span>
+  </div>
+
+  <div class="flow">
+    <div class="stage">
+      <div class="st-head"><span class="st-tag">v1.0.0 · 内核保真</span><span class="st-num">01</span></div>
+      <div class="st-title">零依赖内核</div>
+      <div class="st-desc">5 组件保真移植 + 运行时地基</div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>核心组件</h4>
+        <ul><li>脱敏 / 签名 / 相似度</li><li>考试防作弊</li><li>DB 任务队列</li></ul>
+      </div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>运行时地基</h4>
+        <ul><li>令牌桶限流 / 租户配额</li><li>并发调度 / 有界队列</li><li>内存预算 / 水位回收</li><li>指标计数 / 审计日志</li></ul>
+      </div>
+      <div class="chips"><span class="chip">mask</span><span class="chip">sign</span><span class="chip">similarity</span><span class="chip">proctor</span><span class="chip">queue</span><span class="chip">runtime</span></div>
+    </div>
+
+    <div class="arrow-col"><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+
+    <div class="stage s2">
+      <div class="st-head"><span class="st-tag">v2.0.0 · 运行时扩展</span><span class="st-num">02</span></div>
+      <div class="st-title">安全 · 接入 · 适配</div>
+      <div class="st-desc">在 v1 之上叠加安全与基础设施</div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>安全层</h4>
+        <ul><li>租户隔离 / 访问控制</li><li>防注入 / nonce 去重</li></ul>
+      </div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>接入与适配</h4>
+        <ul><li>HTTP/HTTPS(axum) / WebSocket</li><li>PostgreSQL / Redis 适配</li><li>单实例分布式锁</li><li>Prometheus / 链路追踪</li></ul>
+      </div>
+      <div class="chips"><span class="chip">security</span><span class="chip">transport</span><span class="chip">adapter-postgres</span><span class="chip">adapter-redis</span><span class="chip">coordination</span></div>
+    </div>
+
+    <div class="arrow-col"><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>
+
+    <div class="stage s3">
+      <div class="st-head"><span class="st-tag">v3.0.0 · 企业商用</span><span class="st-num">03</span></div>
+      <div class="st-title">跨语言 · 高可用</div>
+      <div class="st-desc">补齐架构图剩余全部能力</div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h6l3-7 3 14 3-7h3"/></svg>接入与部署</h4>
+        <ul><li>gRPC（tonic + prost）</li><li>TLS / 优雅关闭 / K8s 探针</li><li>分层配置中心</li></ul>
+      </div>
+      <div class="feat">
+        <h4><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>生态适配</h4>
+        <ul><li>Kafka / ES / MinIO</li><li>Redlock 多节点高可用</li><li>OTel 导出 / trace 传播</li><li>CI / SBOM / 基准 / 语义化发布</li></ul>
+      </div>
+      <div class="chips"><span class="chip">grpc</span><span class="chip">production</span><span class="chip">adapter-kafka</span><span class="chip">adapter-es</span><span class="chip">adapter-minio</span><span class="chip">redlock</span><span class="chip">otel</span></div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="b"><b>零依赖</b>核心层始终 0 运行时依赖</div>
+    <div class="b"><b>可选裁剪</b>重依赖全部 optional feature</div>
+    <div class="b"><b>独立编译</b>14 个 feature 各自可编译</div>
+    <div class="b"><b>测试全绿</b>81 项测试 + clippy 严格检查</div>
+  </div>
+</div>
+</body>
+</html>

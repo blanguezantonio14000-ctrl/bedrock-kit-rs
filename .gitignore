@@ -3,21 +3,17 @@
 .DS_Store
 .idea/
 .vscode/
-docs/images/*.miora
-docs/images/scenes/
+.workbuddy/
 
-# 文档类不纳入版本库；数据库脚本(.sql)例外，正常提交
+# 推送白名单：代码 + 数据库脚本 + 测试代码 + README.md + docs/ + scripts/
+# 叙述性文档（CHANGELOG / 需求文档 / 对比文档 / PDF / Word 等）不入库，本地保留
 *.md
 *.txt
 *.pdf
 *.docx
-docs/
-.workbuddy/
+!/README.md
+!/docs/
+!/docs/**
 
-# ---- 纯文档不入库（2026-12-19 清理）----
-# 说明：叙述性文档/需求文档不再纳入版本库，仅保留代码与程序必需资源
-# （SKILL.md、prompts、resources、测试样本等仍正常入库）。
-# 文档本地保留，集中备份见工作区外 _docs_removed_backup_20261219/。
-/CHANGELOG.md
-/README.md
-/docs/ARCHITECTURE.md
+# 工具元数据不入库（放在白名单之后，避免被 !/docs/** 放行）
+*.miora

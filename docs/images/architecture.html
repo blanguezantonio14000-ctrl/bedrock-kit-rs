@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1536px; height:1024px; overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:radial-gradient(ellipse at 50% -10%, #16357a 0%, #0d1f4d 40%, #081633 75%, #050e24 100%);
+    color:#eaf2ff; position:relative;
+  }
+  .grid { position:absolute; inset:0; pointer-events:none; opacity:.18;
+    background-image:linear-gradient(rgba(90,150,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,255,.15) 1px,transparent 1px);
+    background-size:48px 48px; mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%); }
+  .glow { position:absolute; pointer-events:none; border-radius:50%; filter:blur(70px); }
+  .g1 { width:500px; height:300px; top:-80px; left:50%; transform:translateX(-50%); background:rgba(40,110,240,.25); }
+  .g2 { width:360px; height:360px; top:340px; left:120px; background:rgba(20,120,220,.12); }
+  .g3 { width:360px; height:360px; top:340px; right:120px; background:rgba(120,60,220,.12); }
+  .wrap { position:relative; padding:26px 34px 20px; }
+  header { text-align:center; margin-bottom:14px; }
+  .logo { display:inline-flex; vertical-align:middle; width:44px; height:44px; margin-right:12px; }
+  header h1 { display:inline; font-size:38px; font-weight:800; letter-spacing:1px; color:#fff; }
+  header h1 em { font-style:normal; color:#4fd2ff; }
+  header .sub { margin-top:6px; font-size:16px; color:#8fb6ef; letter-spacing:6px; }
+  header .sub b { color:#4fd2ff; font-weight:400; }
+  .band { border:1px solid rgba(70,140,240,.5); border-radius:14px;
+    background:linear-gradient(180deg,rgba(20,52,110,.75),rgba(12,34,78,.65));
+    box-shadow:0 0 22px rgba(30,100,220,.18),inset 0 0 30px rgba(40,110,230,.08); }
+  .app { display:flex; align-items:stretch; padding:12px 18px; }
+  .app .cap { width:150px; flex:none; display:flex; flex-direction:column; justify-content:center; padding-left:8px; }
+  .cap .big { font-size:19px; font-weight:700; color:#dff0ff; }
+  .cap .small { font-size:12px; color:#7fa4dc; margin-top:2px; }
+  .app .items { flex:1; display:flex; }
+  .app .it { flex:1; display:flex; align-items:center; justify-content:center; gap:9px;
+    font-size:16px; color:#dceaff; border-left:1px solid rgba(90,150,240,.22); }
+  .app .it .opt { font-size:11px; color:#5b86c4; }
+  .ico { width:22px; height:22px; flex:none; fill:none; stroke:#57b6ff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .down { text-align:center; color:#3f79c8; font-size:18px; line-height:22px; }
+  .core-row { display:flex; gap:16px; align-items:stretch; }
+  .side { width:186px; flex:none; padding:14px 12px; }
+  .side .cap { text-align:center; margin-bottom:12px; }
+  .pile { display:flex; flex-direction:column; gap:9px; }
+  .pill { border:1px solid rgba(80,150,240,.45); border-radius:9px;
+    background:linear-gradient(180deg,rgba(24,60,124,.85),rgba(14,38,86,.85));
+    padding:9px 10px; font-size:13px; text-align:center; color:#d9e9ff;
+    box-shadow:inset 0 0 16px rgba(50,120,230,.1); }
+  .pill.hot { border-color:rgba(90,220,255,.7); color:#c9f2ff; box-shadow:0 0 14px rgba(60,190,255,.25); }
+  .runtime { flex:1; padding:14px 16px 16px; border-color:rgba(90,180,255,.75);
+    box-shadow:0 0 34px rgba(40,130,240,.28),inset 0 0 40px rgba(40,120,240,.12); }
+  .rt-head { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .rt-head .gear { width:32px; height:32px; stroke:#4fd2ff; fill:none; stroke-width:1.7; }
+  .rt-head h2 { font-size:24px; font-weight:800; letter-spacing:.5px; }
+  .rt-head h2 em { font-style:normal; color:#4fd2ff; }
+  .rt-sub { text-align:center; font-size:12px; color:#86ade6; letter-spacing:5px; margin:4px 0 12px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .card { border:1px solid rgba(80,150,235,.42); border-radius:11px; padding:11px 13px 9px;
+    background:linear-gradient(180deg,rgba(18,50,108,.82),rgba(10,30,72,.82)); min-height:120px; }
+  .card h3 { font-size:15px; color:#e8f4ff; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
+  .card h3 .ico { width:17px; height:17px; }
+  .card ul { list-style:none; }
+  .card li { font-size:12px; color:#bcd6f5; line-height:20px; padding-left:16px; position:relative; }
+  .card li::before { content:"✓"; position:absolute; left:0; top:0; color:#4fe0b0; font-weight:700; }
+  .tag { float:right; font-size:10px; padding:1px 5px; border-radius:8px; font-weight:700; letter-spacing:.3px; }
+  .t-v1 { background:rgba(70,150,240,.22); color:#7fc0ff; border:1px solid rgba(90,160,240,.5); }
+  .t-v2 { background:rgba(40,200,180,.18); color:#5fe4cf; border:1px solid rgba(60,210,190,.5); }
+  .t-v3 { background:rgba(255,180,60,.16); color:#ffc978; border:1px solid rgba(255,190,80,.5); }
+  .optional .grp { border:1px dashed rgba(180,110,240,.55); border-radius:10px; padding:8px 10px;
+    background:rgba(60,24,110,.28); margin-bottom:8px; }
+  .optional .grp .gt { font-size:12.5px; font-weight:700; color:#d9b6ff; margin-bottom:5px; display:flex; align-items:center; gap:6px; }
+  .optional .grp .gt .ico { width:15px; height:15px; stroke:#c08cf0; }
+  .optional .grp ul { list-style:none; }
+  .optional .grp li { font-size:11px; color:#c6afe6; line-height:18px; padding-left:14px; position:relative; }
+  .optional .grp li::before { content:"✓"; position:absolute; left:0; color:#c08cf0; }
+  .adapters { margin-top:13px; padding:10px 16px 12px; }
+  .adapters .ah { text-align:center; font-size:16px; font-weight:700; color:#dff0ff; }
+  .adapters .as { text-align:center; font-size:11px; color:#7fa4dc; margin:2px 0 9px; letter-spacing:1px; }
+  .adapters .row { display:flex; }
+  .adapters .a { flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
+    font-size:12.5px; color:#d3e6ff; border-left:1px solid rgba(90,150,240,.2); }
+  .adapters .a:first-child { border-left:none; }
+  .adapters .a .ico { width:18px; height:18px; }
+  .adapters .a .opt { font-size:10px; color:#6f9dd6; }
+  .features { margin-top:11px; border:1px solid rgba(70,140,240,.4); border-radius:12px;
+    background:linear-gradient(180deg,rgba(16,44,96,.7),rgba(10,28,66,.7)); display:flex; padding:10px 0; }
+  .features .f { flex:1; display:flex; align-items:center; justify-content:center; gap:9px;
+    font-size:13.5px; color:#cfe4ff; border-left:1px solid rgba(90,150,240,.18); }
+  .features .f:first-child { border-left:none; }
+  .features .ico { width:19px; height:19px; stroke:#4fd2ff; }
+  .ver { position:absolute; right:36px; top:30px; font-size:11px; color:#6f97d2; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="wrap">
+  <div class="ver">v3.0.0 · 2026</div>
+  <header>
+    <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="#4fd2ff" stroke-width="2.2"/><path d="M24 3v14m0 14v14M6 13l18 10 18-10" fill="none" stroke="#4fd2ff" stroke-width="2"/></svg>
+    <h1>BedrockKit <em>– Rust</em> 高性能运行时架构</h1>
+    <div class="sub">流量安全 <b>·</b> 并发调度 <b>·</b> 内存管理 <b>·</b> 轻量可嵌入</div>
+  </header>
+
+  <div class="band app">
+    <div class="cap"><div class="big">应用层</div><div class="small">（业务系统）</div></div>
+    <div class="items">
+      <div class="it"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>招聘系统 <span class="opt">(可选)</span></div>
+      <div class="it"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>考试系统 <span class="opt">(可选)</span></div>
+      <div class="it"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V8l6-3v4l6-3v4l6-3v14z"/><path d="M7 12v1M11 12v1M15 12v1M7 16v1M11 16v1M15 16v1"/></svg>企业服务 <span class="opt">(可选)</span></div>
+      <div class="it"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>其他业务 <span class="opt">(可选)</span></div>
+    </div>
+  </div>
+
+  <div class="down">▼</div>
+
+  <div class="core-row">
+    <div class="band side">
+      <div class="cap"><div class="big">流量接入</div><div class="small">多协议 · 多租户</div></div>
+      <div class="pile">
+        <div class="pill hot">HTTP/HTTPS</div>
+        <div class="pill hot">gRPC <span class="tag t-v3">v3</span></div>
+        <div class="pill">WebSocket</div>
+        <div class="pill">多租户接入</div>
+      </div>
+    </div>
+
+    <div class="band runtime">
+      <div class="rt-head">
+        <svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+        <h2>BedrockKit Runtime <em>(Rust 核心)</em></h2>
+      </div>
+      <div class="rt-sub">流量治理 · 并发调度 · 内存管理 · 安全隔离</div>
+      <div class="cards">
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>安全防护层 <span class="tag t-v2">v2</span></h3>
+          <ul><li>身份认证 / 签名校验</li><li>租户隔离 / 访问控制</li><li>请求防重放 / 防注入</li></ul>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>流量控制层 <span class="tag t-v1">v1</span></h3>
+          <ul><li>全局限流 / 租户限流</li><li>请求配额 / 背压机制</li><li>超时控制 / 熔断保护</li></ul>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="15" width="18" height="5" rx="1"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg>调度执行层 <span class="tag t-v1">v1</span></h3>
+          <ul><li>任务调度 / Worker 池</li><li>并发控制 / 任务取消</li><li>有界队列 / 优先级</li></ul>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 2v5m6-5v5M9 17v5m6-5v5M2 9h5m-5 6h5m10-6h5m-5 6h5"/></svg>内存管理层 <span class="tag t-v1">v1</span></h3>
+          <ul><li>内存预算 / 资源池</li><li>内存水位 / 自动回收</li><li>大任务分片 / 资源隔离</li></ul>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg>可观测性 <span class="tag t-v3">v3</span></h3>
+          <ul><li>指标监控 / 链路追踪</li><li>审计日志 / 性能分析</li><li>异常告警 / OTel 导出</li></ul>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>分布式协调 <span class="tag t-v3">v3</span></h3>
+          <ul><li>分布式锁 / 租约管理</li><li>Redlock 多节点高可用</li><li>任务分发 / 状态同步</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="band side optional">
+      <div class="cap"><div class="big">可选组件</div><div class="small">（按需集成）</div></div>
+      <div class="grp">
+        <div class="gt"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12c0-3 8-3 8 0s-8 3-8 0M8 9c-2-2-1-6 2-6 2 0 3 2 2 4"/><path d="M8 15c-3 0-5 1-5 3h10c0-2-2-3-5-3"/></svg>Java 业务组件</div>
+        <ul><li>脱敏 / 签名服务</li><li>文本相似度</li><li>考试防作弊</li><li>数据库任务队列</li></ul>
+      </div>
+      <div class="grp">
+        <div class="gt"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M12 8v9"/></svg>TypeScript 组件</div>
+        <ul><li>前端工具库</li><li>脱敏 / 考试组件</li><li>业务 SDK</li></ul>
+      </div>
+      <div class="grp">
+        <div class="gt"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg>其他扩展组件</div>
+        <ul><li>按需扩展</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="down">▼</div>
+
+  <div class="band adapters">
+    <div class="ah">适配层 (Adapters)</div>
+    <div class="as">按需接入外部基础设施，不作为强制依赖</div>
+    <div class="row">
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>PostgreSQL <span class="opt">(任务/审计)</span></div>
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6 10h4v4H6zM14 10h4"/></svg>Redis <span class="opt">(缓存/限流)</span></div>
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.5 10.5 10.5 7.5M13.5 7.5l3 3M16.5 13.5l-3 3M10.5 16.5l-3-3"/></svg>Kafka <span class="opt">(消息/事件)</span></div>
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>Elasticsearch <span class="opt">(检索/分析)</span></div>
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 3 20h18z"/><path d="M9 14h6"/></svg>Prometheus <span class="opt">(监控)</span></div>
+      <div class="a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9h16l-2 11H6z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>MinIO <span class="opt">(存储)</span></div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>高性能 / 低开销</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>内存安全可控</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>模块化可扩展</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>跨语言生态兼容</div>
+    <div class="f"><svg class="ico" viewBox="0 0 24 24"><path d="M5 13 10 18 20 6"/></svg>开箱即用</div>
+  </div>
+</div>
+</body>
+</html>
